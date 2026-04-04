@@ -1,0 +1,68 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 預設：全部禁止
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── 用戶 ──
+    match /users/{userId} {
+      // 任何已登入用戶可讀取（查看其他用戶資料）
+      allow read: if request.auth != null;
+      // 只有本人可以建立自己的資料
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // 本人可以修改自己的資料
+      // 任何已登入用戶可以更新 creditRating（被評分後由系統寫入）
+      allow update: if request.auth != null && (
+        request.auth.uid == userId ||
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['creditRating'])
+      );
+      // 允許系統在評分後建立尚不存在的用戶 creditRating 快取
+      allow create: if request.auth != null && (
+        request.auth.uid == userId ||
+        request.resource.data.keys().hasOnly(['creditRating'])
+      );
+      // 只有本人可以刪除自己的帳號
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // ── 揪團 ──
+    match /matches/{matchId} {
+      // 任何已登入用戶可讀取
+      allow read: if request.auth != null;
+      // 任何已登入用戶可建立揪團
+      allow create: if request.auth != null;
+      // 只有主揪可以更新或刪除（hostID 欄位）
+      // 或是參加者更新（報名/退出）
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null
+                    && request.auth.uid == resource.data.hostID;
+
+      // ── 聊天訊息（子集合）──
+      match /messages/{messageId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null;
+      }
+    }
+
+    // ── 評分 ──
+    match /ratings/{ratingId} {
+      // 任何已登入用戶可讀取
+      allow read: if request.auth != null;
+      // 已登入用戶可建立評分（一人只能評一次由後端驗證）
+      allow create: if request.auth != null;
+      // 評分不可修改或刪除
+      allow update, delete: if false;
+    }
+
+    // ── 球館（如果未來上傳至 Firestore）──
+    match /gyms/{gymId} {
+      allow read: if request.auth != null;
+      // 只有管理員可以寫入（目前不開放）
+      allow write: if false;
+    }
+  }
+}

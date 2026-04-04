@@ -1,0 +1,638 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A17662F83E48C8931F577FF3 /* DebugDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31ED85B61019D4D82D441E8C /* DebugDataSeeder.swift */; };
+		AA000001 /* BadmintonMatchmakerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001 /* BadmintonMatchmakerApp.swift */; };
+		AA000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000002 /* ContentView.swift */; };
+		AA000003 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003 /* User.swift */; };
+		AA000004 /* Gym.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004 /* Gym.swift */; };
+		AA000005 /* Match.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000005 /* Match.swift */; };
+		AA000006 /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000006 /* Message.swift */; };
+		AA000007 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000007 /* AuthViewModel.swift */; };
+		AA000008 /* MatchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000008 /* MatchViewModel.swift */; };
+		AA000009 /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000009 /* ChatViewModel.swift */; };
+		AA000010 /* MapExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000010 /* MapExploreView.swift */; };
+		AA000011 /* MatchListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000011 /* MatchListView.swift */; };
+		AA000012 /* MatchDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000012 /* MatchDetailView.swift */; };
+		AA000013 /* CreateMatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000013 /* CreateMatchView.swift */; };
+		AA000014 /* ChatListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000014 /* ChatListView.swift */; };
+		AA000015 /* ChatRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000015 /* ChatRoomView.swift */; };
+		AA000016 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000016 /* ProfileView.swift */; };
+		AA000017 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000017 /* LoginView.swift */; };
+		AA000019 /* MatchCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000019 /* MatchCard.swift */; };
+		AA000020 /* CreditScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000020 /* CreditScoreView.swift */; };
+		AA000021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB000021 /* Assets.xcassets */; };
+		AA000022 /* RemoteConfigService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000022 /* RemoteConfigService.swift */; };
+		AA000023 /* GeoCacheService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000023 /* GeoCacheService.swift */; };
+		AA000024 /* PlacesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000024 /* PlacesService.swift */; };
+		AA000025 /* PhotoCacheService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000025 /* PhotoCacheService.swift */; };
+		AA000026 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = AB000026 /* GoogleService-Info.plist */; };
+		AA000027 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = AB000027 /* Secrets.plist */; };
+		AA000028 /* FavoriteGymService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000028 /* FavoriteGymService.swift */; };
+		AA000029 /* FavoriteGymsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000029 /* FavoriteGymsView.swift */; };
+		AA000030 /* EditProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000030 /* EditProfileView.swift */; };
+		AA000031 /* NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000031 /* NotificationSettingsView.swift */; };
+		AA000032 /* GymGeocodeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000032 /* GymGeocodeService.swift */; };
+		AA000033 /* MatchTemplateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000033 /* MatchTemplateService.swift */; };
+		AA000034 /* FirestoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000034 /* FirestoreService.swift */; };
+		AA000035 /* Rating.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000035 /* Rating.swift */; };
+		AA000036 /* RatingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000036 /* RatingViewModel.swift */; };
+		AA000037 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000037 /* RatingView.swift */; };
+		AA000038 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000038 /* NotificationService.swift */; };
+		AA000039 /* GymDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000039 /* GymDataProvider.swift */; };
+		AA000040 /* UserCacheService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000040 /* UserCacheService.swift */; };
+		AA000041 /* StorageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000041 /* StorageManager.swift */; };
+		AA000042 /* AppleSignInService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000042 /* AppleSignInService.swift */; };
+		B2D3903E2F6E895000E1980B /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = DEP000001 /* FirebaseAuth */; };
+		B2D390402F6E895000E1980B /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = DEP000003 /* FirebaseStorage */; };
+		B2D390412F6E895000E1980B /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = DEP000004 /* FirebaseRemoteConfig */; };
+		B2D390422F6E895000E1980B /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = DEP000005 /* GoogleSignIn */; };
+		B2D390432F6E895000E1980B /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DEP000006 /* GoogleSignInSwift */; };
+		B2D390442F6E895000E1980B /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = DEP000007 /* FirebaseFirestore */; };
+		B2D390452F6E895000E1980B /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = DEP000008 /* FirebaseMessaging */; };
+		B59D2B3F287C4DBDB5BD4603 /* ProfileTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100394562421460AFAA5BE3 /* ProfileTabView.swift */; };
+		E09E7C78624F9C0D3C51D834 /* LoginPromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D768EEF8B66E94E6C9F6EE0 /* LoginPromptView.swift */; };
+		F0CD3D781FA9195452EE2B1B /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39E0F25E45D358F2AF2A0BB /* SplashView.swift */; };
+		F442536B2218CA536D5FE89A /* DebugPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715ABB5872A7D1D4908622CF /* DebugPanelView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		31ED85B61019D4D82D441E8C /* DebugDataSeeder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DebugDataSeeder.swift; sourceTree = "<group>"; };
+		715ABB5872A7D1D4908622CF /* DebugPanelView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DebugPanelView.swift; sourceTree = "<group>"; };
+		9D768EEF8B66E94E6C9F6EE0 /* LoginPromptView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginPromptView.swift; sourceTree = "<group>"; };
+		A100394562421460AFAA5BE3 /* ProfileTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProfileTabView.swift; sourceTree = "<group>"; };
+		A39E0F25E45D358F2AF2A0BB /* SplashView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		AB000001 /* BadmintonMatchmakerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadmintonMatchmakerApp.swift; sourceTree = "<group>"; };
+		AB000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AB000003 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		AB000004 /* Gym.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gym.swift; sourceTree = "<group>"; };
+		AB000005 /* Match.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Match.swift; sourceTree = "<group>"; };
+		AB000006 /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
+		AB000007 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		AB000008 /* MatchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchViewModel.swift; sourceTree = "<group>"; };
+		AB000009 /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
+		AB000010 /* MapExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreView.swift; sourceTree = "<group>"; };
+		AB000011 /* MatchListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchListView.swift; sourceTree = "<group>"; };
+		AB000012 /* MatchDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchDetailView.swift; sourceTree = "<group>"; };
+		AB000013 /* CreateMatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateMatchView.swift; sourceTree = "<group>"; };
+		AB000014 /* ChatListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListView.swift; sourceTree = "<group>"; };
+		AB000015 /* ChatRoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRoomView.swift; sourceTree = "<group>"; };
+		AB000016 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		AB000017 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		AB000019 /* MatchCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchCard.swift; sourceTree = "<group>"; };
+		AB000020 /* CreditScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditScoreView.swift; sourceTree = "<group>"; };
+		AB000021 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AB000022 /* RemoteConfigService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteConfigService.swift; sourceTree = "<group>"; };
+		AB000023 /* GeoCacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoCacheService.swift; sourceTree = "<group>"; };
+		AB000024 /* PlacesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacesService.swift; sourceTree = "<group>"; };
+		AB000025 /* PhotoCacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCacheService.swift; sourceTree = "<group>"; };
+		AB000026 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		AB000027 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
+		AB000028 /* FavoriteGymService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteGymService.swift; sourceTree = "<group>"; };
+		AB000029 /* FavoriteGymsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteGymsView.swift; sourceTree = "<group>"; };
+		AB000030 /* EditProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileView.swift; sourceTree = "<group>"; };
+		AB000031 /* NotificationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsView.swift; sourceTree = "<group>"; };
+		AB000032 /* GymGeocodeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GymGeocodeService.swift; sourceTree = "<group>"; };
+		AB000033 /* MatchTemplateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchTemplateService.swift; sourceTree = "<group>"; };
+		AB000034 /* FirestoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreService.swift; sourceTree = "<group>"; };
+		AB000035 /* Rating.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rating.swift; sourceTree = "<group>"; };
+		AB000036 /* RatingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingViewModel.swift; sourceTree = "<group>"; };
+		AB000037 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
+		AB000038 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		AB000039 /* GymDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GymDataProvider.swift; sourceTree = "<group>"; };
+		AB000040 /* UserCacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCacheService.swift; sourceTree = "<group>"; };
+		AB000041 /* StorageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageManager.swift; sourceTree = "<group>"; };
+		AB000042 /* AppleSignInService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInService.swift; sourceTree = "<group>"; };
+		AC000001 /* BadmintonMatchmaker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BadmintonMatchmaker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AD000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B2D390432F6E895000E1980B /* GoogleSignInSwift in Frameworks */,
+				B2D390422F6E895000E1980B /* GoogleSignIn in Frameworks */,
+				B2D390412F6E895000E1980B /* FirebaseRemoteConfig in Frameworks */,
+				B2D390402F6E895000E1980B /* FirebaseStorage in Frameworks */,
+				B2D3903E2F6E895000E1980B /* FirebaseAuth in Frameworks */,
+				B2D390442F6E895000E1980B /* FirebaseFirestore in Frameworks */,
+				B2D390452F6E895000E1980B /* FirebaseMessaging in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6B65164827743FC99CFA3022 /* Debug */ = {
+			isa = PBXGroup;
+			children = (
+				31ED85B61019D4D82D441E8C /* DebugDataSeeder.swift */,
+				715ABB5872A7D1D4908622CF /* DebugPanelView.swift */,
+			);
+			path = Debug;
+			sourceTree = "<group>";
+		};
+		AE000001 = {
+			isa = PBXGroup;
+			children = (
+				AE000002 /* BadmintonMatchmaker */,
+				AE000010 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AE000002 /* BadmintonMatchmaker */ = {
+			isa = PBXGroup;
+			children = (
+				AE000003 /* App */,
+				AE000004 /* Models */,
+				AE000005 /* ViewModels */,
+				AE000006 /* Views */,
+				AE000009 /* Services */,
+				AE000011 /* Resources */,
+				AB000026 /* GoogleService-Info.plist */,
+				AB000027 /* Secrets.plist */,
+				6B65164827743FC99CFA3022 /* Debug */,
+			);
+			path = BadmintonMatchmaker;
+			sourceTree = "<group>";
+		};
+		AE000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				AB000001 /* BadmintonMatchmakerApp.swift */,
+				AB000002 /* ContentView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AE000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AB000003 /* User.swift */,
+				AB000004 /* Gym.swift */,
+				AB000005 /* Match.swift */,
+				AB000006 /* Message.swift */,
+				AB000035 /* Rating.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AE000005 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				AB000007 /* AuthViewModel.swift */,
+				AB000008 /* MatchViewModel.swift */,
+				AB000009 /* ChatViewModel.swift */,
+				AB000036 /* RatingViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		AE000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AE000012 /* Auth */,
+				AE000013 /* Map */,
+				AE000007 /* Match */,
+				AE000014 /* Chat */,
+				AE000015 /* Profile */,
+				AE000008 /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AE000007 /* Match */ = {
+			isa = PBXGroup;
+			children = (
+				AB000011 /* MatchListView.swift */,
+				AB000012 /* MatchDetailView.swift */,
+				AB000013 /* CreateMatchView.swift */,
+				AB000037 /* RatingView.swift */,
+			);
+			path = Match;
+			sourceTree = "<group>";
+		};
+		AE000008 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				AB000019 /* MatchCard.swift */,
+				AB000020 /* CreditScoreView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		AE000009 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				AB000022 /* RemoteConfigService.swift */,
+				AB000023 /* GeoCacheService.swift */,
+				AB000024 /* PlacesService.swift */,
+				AB000025 /* PhotoCacheService.swift */,
+				AB000028 /* FavoriteGymService.swift */,
+				AB000032 /* GymGeocodeService.swift */,
+				AB000033 /* MatchTemplateService.swift */,
+				AB000034 /* FirestoreService.swift */,
+				AB000038 /* NotificationService.swift */,
+				AB000039 /* GymDataProvider.swift */,
+				AB000040 /* UserCacheService.swift */,
+				AB000041 /* StorageManager.swift */,
+				AB000042 /* AppleSignInService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		AE000010 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AC000001 /* BadmintonMatchmaker.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AE000011 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AB000021 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AE000012 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				AB000017 /* LoginView.swift */,
+				9D768EEF8B66E94E6C9F6EE0 /* LoginPromptView.swift */,
+				A39E0F25E45D358F2AF2A0BB /* SplashView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		AE000013 /* Map */ = {
+			isa = PBXGroup;
+			children = (
+				AB000010 /* MapExploreView.swift */,
+			);
+			path = Map;
+			sourceTree = "<group>";
+		};
+		AE000014 /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				AB000014 /* ChatListView.swift */,
+				AB000015 /* ChatRoomView.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		AE000015 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				AB000016 /* ProfileView.swift */,
+				AB000029 /* FavoriteGymsView.swift */,
+				AB000030 /* EditProfileView.swift */,
+				AB000031 /* NotificationSettingsView.swift */,
+				A100394562421460AFAA5BE3 /* ProfileTabView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AF000001 /* BadmintonMatchmaker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1000001 /* Build configuration list for PBXNativeTarget "BadmintonMatchmaker" */;
+			buildPhases = (
+				B0000001 /* Sources */,
+				AD000001 /* Frameworks */,
+				B0000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BadmintonMatchmaker;
+			packageProductDependencies = (
+				DEP000001 /* FirebaseAuth */,
+				DEP000003 /* FirebaseStorage */,
+				DEP000004 /* FirebaseRemoteConfig */,
+				DEP000007 /* FirebaseFirestore */,
+				DEP000008 /* FirebaseMessaging */,
+				DEP000005 /* GoogleSignIn */,
+				DEP000006 /* GoogleSignInSwift */,
+			);
+			productName = BadmintonMatchmaker;
+			productReference = AC000001 /* BadmintonMatchmaker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B2000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					AF000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = B1000002 /* Build configuration list for PBXProject "BadmintonMatchmaker" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hant",
+				Base,
+			);
+			mainGroup = AE000001;
+			packageReferences = (
+				PKG000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				PKG000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
+			productRefGroup = AE000010 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AF000001 /* BadmintonMatchmaker */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B0000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000021 /* Assets.xcassets in Resources */,
+				AA000026 /* GoogleService-Info.plist in Resources */,
+				AA000027 /* Secrets.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B0000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000001 /* BadmintonMatchmakerApp.swift in Sources */,
+				AA000002 /* ContentView.swift in Sources */,
+				AA000003 /* User.swift in Sources */,
+				AA000004 /* Gym.swift in Sources */,
+				AA000005 /* Match.swift in Sources */,
+				AA000006 /* Message.swift in Sources */,
+				AA000007 /* AuthViewModel.swift in Sources */,
+				AA000008 /* MatchViewModel.swift in Sources */,
+				AA000009 /* ChatViewModel.swift in Sources */,
+				AA000010 /* MapExploreView.swift in Sources */,
+				AA000011 /* MatchListView.swift in Sources */,
+				AA000012 /* MatchDetailView.swift in Sources */,
+				AA000013 /* CreateMatchView.swift in Sources */,
+				AA000014 /* ChatListView.swift in Sources */,
+				AA000015 /* ChatRoomView.swift in Sources */,
+				AA000016 /* ProfileView.swift in Sources */,
+				AA000017 /* LoginView.swift in Sources */,
+				AA000039 /* GymDataProvider.swift in Sources */,
+				AA000040 /* UserCacheService.swift in Sources */,
+				AA000019 /* MatchCard.swift in Sources */,
+				AA000020 /* CreditScoreView.swift in Sources */,
+				AA000022 /* RemoteConfigService.swift in Sources */,
+				AA000023 /* GeoCacheService.swift in Sources */,
+				AA000024 /* PlacesService.swift in Sources */,
+				AA000025 /* PhotoCacheService.swift in Sources */,
+				AA000028 /* FavoriteGymService.swift in Sources */,
+				AA000029 /* FavoriteGymsView.swift in Sources */,
+				AA000030 /* EditProfileView.swift in Sources */,
+				AA000031 /* NotificationSettingsView.swift in Sources */,
+				AA000032 /* GymGeocodeService.swift in Sources */,
+				AA000033 /* MatchTemplateService.swift in Sources */,
+				AA000034 /* FirestoreService.swift in Sources */,
+				AA000035 /* Rating.swift in Sources */,
+				AA000036 /* RatingViewModel.swift in Sources */,
+				AA000037 /* RatingView.swift in Sources */,
+				AA000038 /* NotificationService.swift in Sources */,
+				AA000041 /* StorageManager.swift in Sources */,
+				AA000042 /* AppleSignInService.swift in Sources */,
+				E09E7C78624F9C0D3C51D834 /* LoginPromptView.swift in Sources */,
+				F0CD3D781FA9195452EE2B1B /* SplashView.swift in Sources */,
+				B59D2B3F287C4DBDB5BD4603 /* ProfileTabView.swift in Sources */,
+				A17662F83E48C8931F577FF3 /* DebugDataSeeder.swift in Sources */,
+				F442536B2218CA536D5FE89A /* DebugPanelView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B3000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B3000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B3000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BadmintonMatchmaker/BadmintonMatchmaker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 77KDHFAH9V;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BadmintonMatchmaker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "羽你相遇";
+				INFOPLIST_KEY_LSApplicationQueriesSchemes = comgooglemaps;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.15;
+				PRODUCT_BUNDLE_IDENTIFIER = com.roychang.BadmintonMatchmaker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B3000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BadmintonMatchmaker/BadmintonMatchmaker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 77KDHFAH9V;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BadmintonMatchmaker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "羽你相遇";
+				INFOPLIST_KEY_LSApplicationQueriesSchemes = comgooglemaps;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.15;
+				PRODUCT_BUNDLE_IDENTIFIER = com.roychang.BadmintonMatchmaker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B1000001 /* Build configuration list for PBXNativeTarget "BadmintonMatchmaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3000003 /* Debug */,
+				B3000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1000002 /* Build configuration list for PBXProject "BadmintonMatchmaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3000001 /* Debug */,
+				B3000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		PKG000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.0.0;
+			};
+		};
+		PKG000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DEP000001 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKG000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		DEP000003 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKG000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		DEP000004 /* FirebaseRemoteConfig */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKG000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseRemoteConfig;
+		};
+		DEP000005 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKG000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		DEP000006 /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKG000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+		DEP000007 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKG000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		DEP000008 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = PKG000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B2000001 /* Project object */;
+}

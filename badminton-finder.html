@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>羽球館搜尋</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #E8F5E9 0%, #E3F2FD 100%);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 24px 0 20px;
+    }
+    .header .logo {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, #4CAF50, #00897B);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 8px 24px rgba(76,175,80,0.35);
+      font-size: 36px;
+    }
+    .header h1 {
+      font-size: 24px; font-weight: 800;
+      color: #1B5E20;
+    }
+    .header p {
+      font-size: 14px; color: #555; margin-top: 4px;
+    }
+
+    /* ── 定位按鈕 ── */
+    #locateBtn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; max-width: 400px; margin: 0 auto 16px;
+      padding: 16px;
+      background: linear-gradient(135deg, #4CAF50, #66BB6A);
+      color: #fff; font-size: 16px; font-weight: 700;
+      border: none; border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(76,175,80,0.4);
+      cursor: pointer; transition: transform .15s, opacity .15s;
+    }
+    #locateBtn:active { transform: scale(.97); opacity: .9; }
+    #locateBtn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+    /* ── 半徑選擇 ── */
+    .radius-row {
+      display: flex; gap: 8px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .radius-chip {
+      padding: 7px 18px;
+      border: 2px solid #4CAF50; border-radius: 20px;
+      background: transparent; color: #2E7D32;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .radius-chip.active { background: #4CAF50; color: #fff; }
+
+    /* ── 狀態列 ── */
+    #status {
+      text-align: center; font-size: 13px;
+      color: #555; min-height: 20px; margin-bottom: 12px;
+    }
+    #status.error { color: #D32F2F; font-weight: 600; }
+    #status.success { color: #2E7D32; }
+
+    /* ── 進度條 ── */
+    .progress-bar {
+      width: 100%; max-width: 400px; margin: 0 auto 16px;
+      height: 4px; background: rgba(76,175,80,.2);
+      border-radius: 4px; overflow: hidden; display: none;
+    }
+    .progress-bar.active { display: block; }
+    .progress-bar-inner {
+      height: 100%; width: 0%;
+      background: #4CAF50; border-radius: 4px;
+      transition: width .4s ease;
+    }
+
+    /* ── 結果列表 ── */
+    #results { max-width: 480px; margin: 0 auto; }
+
+    .result-count {
+      font-size: 13px; color: #777; margin-bottom: 8px; padding: 0 4px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 12px rgba(76,175,80,.1);
+      border: 1px solid rgba(76,175,80,.12);
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .card-index {
+      min-width: 32px; height: 32px;
+      background: linear-gradient(135deg, #4CAF50, #66BB6A);
+      color: #fff; font-size: 13px; font-weight: 700;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-body { flex: 1; min-width: 0; }
+    .card-name {
+      font-size: 15px; font-weight: 700; color: #1B1B1B;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card-address {
+      font-size: 12px; color: #777; margin-top: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card-tags {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;
+    }
+    .tag {
+      font-size: 11px; padding: 2px 8px;
+      border-radius: 10px; font-weight: 600;
+    }
+    .tag-dist { background: #E8F5E9; color: #2E7D32; }
+    .tag-type { background: #E3F2FD; color: #1565C0; }
+
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 8px; padding: 7px 14px;
+      background: #FF7043; color: #fff;
+      font-size: 12px; font-weight: 700;
+      border: none; border-radius: 10px;
+      cursor: pointer; text-decoration: none;
+    }
+
+    .empty-state {
+      text-align: center; padding: 40px 20px; color: #999;
+    }
+    .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+
+    /* ── 權限彈窗 ── */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.45); z-index: 100;
+      align-items: center; justify-content: center;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: #fff; border-radius: 20px;
+      padding: 28px 24px; max-width: 340px; width: 90%;
+      text-align: center;
+    }
+    .modal-icon { font-size: 48px; margin-bottom: 12px; }
+    .modal h2 { font-size: 18px; font-weight: 800; color: #1B1B1B; margin-bottom: 8px; }
+    .modal p { font-size: 13px; color: #555; line-height: 1.6; }
+    .modal-steps {
+      text-align: left; background: #F5F5F5;
+      border-radius: 10px; padding: 12px 16px; margin: 14px 0;
+      font-size: 13px; color: #333; line-height: 1.8;
+    }
+    .modal-close {
+      width: 100%; padding: 13px;
+      background: #4CAF50; color: #fff;
+      font-size: 15px; font-weight: 700;
+      border: none; border-radius: 12px; cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">🏸</div>
+    <h1>附近羽球館</h1>
+    <p>使用 OpenStreetMap 搜尋，無需 API 金鑰</p>
+  </div>
+
+  <button id="locateBtn">📍 定位並搜尋附近羽球館</button>
+
+  <div class="radius-row" id="radiusRow">
+    <button class="radius-chip" data-km="5">5 km</button>
+    <button class="radius-chip active" data-km="10">10 km</button>
+    <button class="radius-chip" data-km="20">20 km</button>
+  </div>
+
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-bar-inner" id="progressInner"></div>
+  </div>
+
+  <div id="status">點擊按鈕開始搜尋</div>
+
+  <div id="results"></div>
+
+  <!-- 權限被拒絕彈窗 -->
+  <div class="modal-backdrop" id="permModal">
+    <div class="modal">
+      <div class="modal-icon">🔒</div>
+      <h2>需要定位權限</h2>
+      <p>你的瀏覽器定位權限已被封鎖，請依以下步驟開啟：</p>
+      <div class="modal-steps" id="permSteps">載入中...</div>
+      <button class="modal-close" onclick="closePermModal()">我知道了</button>
+    </div>
+  </div>
+
+<script>
+// ══════════════════════════════════
+// 狀態
+// ══════════════════════════════════
+let userCoords = null;         // { lat, lng }
+let selectedKm = 10;           // 搜尋半徑（公里）
+const GEO_TIMEOUT_MS = 12000;  // 12 秒 timeout
+
+// ══════════════════════════════════
+// 工具函式
+// ══════════════════════════════════
+function setStatus(msg, cls = '') {
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.className = cls;
+}
+
+function setProgress(pct) {
+  const bar = document.getElementById('progressBar');
+  const inner = document.getElementById('progressInner');
+  if (pct <= 0) { bar.classList.remove('active'); return; }
+  bar.classList.add('active');
+  inner.style.width = pct + '%';
+  if (pct >= 100) setTimeout(() => bar.classList.remove('active'), 600);
+}
+
+/** Haversine 距離（km） */
+function haversine(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2
+    + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function detectOS() {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad/.test(ua)) return 'ios';
+  if (/Android/.test(ua)) return 'android';
+  return 'desktop';
+}
+
+// ══════════════════════════════════
+// 半徑選擇
+// ══════════════════════════════════
+document.querySelectorAll('.radius-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.radius-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    selectedKm = parseInt(chip.dataset.km);
+    // 若已有座標，直接重新搜尋
+    if (userCoords) searchCourts(userCoords.lat, userCoords.lng);
+  });
+});
+
+// ══════════════════════════════════
+// 主流程：定位 → 搜尋
+// ══════════════════════════════════
+document.getElementById('locateBtn').addEventListener('click', startLocate);
+
+function startLocate() {
+  if (!navigator.geolocation) {
+    setStatus('⚠️ 你的瀏覽器不支援定位功能', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('locateBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ 取得位置中…';
+  setStatus('正在取得位置，請稍候…');
+  setProgress(15);
+  document.getElementById('results').innerHTML = '';
+
+  const options = {
+    enableHighAccuracy: true,
+    timeout: GEO_TIMEOUT_MS,
+    maximumAge: 30000   // 允許使用 30 秒內的快取位置
+  };
+
+  navigator.geolocation.getCurrentPosition(
+    onLocationSuccess,
+    onLocationError,
+    options
+  );
+}
+
+function onLocationSuccess(pos) {
+  const { latitude: lat, longitude: lng, accuracy } = pos.coords;
+  userCoords = { lat, lng };
+
+  setProgress(40);
+  setStatus(`✅ 已定位（精度 ±${Math.round(accuracy)}m），正在搜尋附近球館…`, 'success');
+
+  const btn = document.getElementById('locateBtn');
+  btn.disabled = false;
+  btn.textContent = '🔄 重新搜尋';
+
+  searchCourts(lat, lng);
+}
+
+function onLocationError(err) {
+  const btn = document.getElementById('locateBtn');
+  btn.disabled = false;
+  btn.textContent = '📍 定位並搜尋附近羽球館';
+  setProgress(0);
+
+  switch (err.code) {
+    case err.PERMISSION_DENIED:
+      setStatus('❌ 定位權限被拒絕，請查看提示', 'error');
+      showPermModal();
+      break;
+    case err.POSITION_UNAVAILABLE:
+      setStatus('❌ 無法取得位置，請確認 GPS 已開啟', 'error');
+      break;
+    case err.TIMEOUT:
+      setStatus('❌ 定位逾時（12 秒），請在戶外空曠處重試', 'error');
+      break;
+    default:
+      setStatus('❌ 定位發生未知錯誤，請重試', 'error');
+  }
+}
+
+// ══════════════════════════════════
+// Overpass API 搜尋
+// ══════════════════════════════════
+async function searchCourts(lat, lng) {
+  setProgress(45);
+  setStatus('🔍 查詢 OpenStreetMap 資料中…');
+  document.getElementById('results').innerHTML = '';
+
+  const radiusM = selectedKm * 1000;
+
+  // Overpass QL：搜尋 leisure=sports_centre 或含有 badminton 標籤的場所
+  const query = `
+    [out:json][timeout:25];
+    (
+      node["leisure"="sports_centre"]["sport"~"badminton"](around:${radiusM},${lat},${lng});
+      way["leisure"="sports_centre"]["sport"~"badminton"](around:${radiusM},${lat},${lng});
+      node["sport"="badminton"](around:${radiusM},${lat},${lng});
+      way["sport"="badminton"](around:${radiusM},${lat},${lng});
+      node["leisure"="pitch"]["sport"="badminton"](around:${radiusM},${lat},${lng});
+      way["leisure"="pitch"]["sport"="badminton"](around:${radiusM},${lat},${lng});
+    );
+    out center tags;
+  `.trim();
+
+  // 嘗試多個 Overpass 鏡像，提升穩定性
+  const endpoints = [
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.kumi.systems/api/interpreter',
+    'https://overpass.openstreetmap.ru/api/interpreter',
+  ];
+
+  let data = null;
+  for (const url of endpoints) {
+    try {
+      setStatus(`🔍 連線至 ${new URL(url).hostname}…`);
+      const res = await fetch(url, {
+        method: 'POST',
+        body: 'data=' + encodeURIComponent(query),
+        signal: AbortSignal.timeout(20000)
+      });
+      if (!res.ok) continue;
+      data = await res.json();
+      break;
+    } catch {
+      // 嘗試下一個鏡像
+    }
+  }
+
+  setProgress(90);
+
+  if (!data || !data.elements) {
+    setStatus('❌ 無法連線至 OpenStreetMap，請檢查網路', 'error');
+    return;
+  }
+
+  renderResults(data.elements, lat, lng);
+}
+
+// ══════════════════════════════════
+// 渲染結果
+// ══════════════════════════════════
+function renderResults(elements, userLat, userLng) {
+  // 去重（以 OSM id 為鍵）、計算距離
+  const seen = new Set();
+  const items = elements
+    .map(el => {
+      const elLat = el.lat ?? el.center?.lat;
+      const elLng = el.lon ?? el.center?.lon;
+      if (!elLat || !elLng) return null;
+      if (seen.has(el.id)) return null;
+      seen.add(el.id);
+
+      const dist = haversine(userLat, userLng, elLat, elLng);
+      const tags = el.tags || {};
+      const name = tags['name'] || tags['name:zh'] || tags['name:en'] || '無名稱球館';
+      const addr = buildAddress(tags);
+      const sport = tags['sport'] || 'sports_centre';
+
+      return { name, addr, dist, lat: elLat, lng: elLng, sport };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.dist - b.dist);
+
+  setProgress(100);
+  const resultsEl = document.getElementById('results');
+
+  if (items.length === 0) {
+    setStatus(`😔 ${selectedKm} 公里內未找到羽球館`, '');
+    resultsEl.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🏸</div>
+        <p>OpenStreetMap 在此範圍內<br>暫無羽球館標記</p>
+        <p style="margin-top:8px;font-size:12px;color:#aaa">試試擴大搜尋範圍</p>
+      </div>`;
+    return;
+  }
+
+  setStatus(`✅ 找到 ${items.length} 間羽球館`, 'success');
+  resultsEl.innerHTML = `<div class="result-count">共 ${items.length} 個結果，按距離排序</div>`;
+
+  items.forEach((item, i) => {
+    const distLabel = item.dist < 1
+      ? `${Math.round(item.dist * 1000)} m`
+      : `${item.dist.toFixed(1)} km`;
+
+    const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lng}&travelmode=driving`;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-index">${i + 1}</div>
+      <div class="card-body">
+        <div class="card-name">${escapeHtml(item.name)}</div>
+        <div class="card-address">📍 ${escapeHtml(item.addr || '地址資料不足')}</div>
+        <div class="card-tags">
+          <span class="tag tag-dist">🗺 ${distLabel}</span>
+          <span class="tag tag-type">🏸 ${escapeHtml(item.sport)}</span>
+        </div>
+        <a class="nav-btn" href="${mapsUrl}" target="_blank" rel="noopener">
+          🚗 Google 導航
+        </a>
+      </div>
+    `;
+    resultsEl.appendChild(card);
+  });
+}
+
+function buildAddress(tags) {
+  const parts = [
+    tags['addr:country'],
+    tags['addr:state'] || tags['addr:city'],
+    tags['addr:district'],
+    tags['addr:street'],
+    tags['addr:housenumber'],
+  ].filter(Boolean);
+  return parts.length ? parts.join('') : (tags['address'] || '');
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ══════════════════════════════════
+// 權限被拒絕提示
+// ══════════════════════════════════
+function showPermModal() {
+  const os = detectOS();
+  let steps = '';
+  if (os === 'ios') {
+    steps = `
+      <b>iOS Safari：</b><br>
+      1. 前往「設定」→「Safari」<br>
+      2. 滑到「位置」→ 選擇「詢問」或「允許」<br>
+      3. 回到此頁面重新點擊定位<br><br>
+      <b>或：</b><br>
+      設定 → 隱私權與安全性 → 定位服務 → Safari → 允許
+    `;
+  } else if (os === 'android') {
+    steps = `
+      <b>Android Chrome：</b><br>
+      1. 點擊網址列左側的 🔒 鎖頭圖示<br>
+      2. 點擊「位置」→ 改為「允許」<br>
+      3. 重新整理頁面後再試一次<br><br>
+      <b>或：</b>設定 → 應用程式 → Chrome → 權限 → 位置
+    `;
+  } else {
+    steps = `
+      <b>Chrome / Edge：</b><br>
+      點擊網址列右側的 📍 圖示 → 允許位置存取<br><br>
+      <b>Firefox：</b><br>
+      點擊網址列左側的盾牌 → 允許定位<br><br>
+      <b>Safari（Mac）：</b><br>
+      Safari → 設定 → 網站 → 位置 → 允許
+    `;
+  }
+  document.getElementById('permSteps').innerHTML = steps;
+  document.getElementById('permModal').classList.add('show');
+}
+
+function closePermModal() {
+  document.getElementById('permModal').classList.remove('show');
+}
+</script>
+</body>
+</html>
