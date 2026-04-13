@@ -106,6 +106,58 @@ class NotificationService: NSObject, ObservableObject {
         UNUserNotificationCenter.current()
             .removePendingNotificationRequests(withIdentifiers: ["match_reminder_\(matchID)"])
     }
+
+    // MARK: - 新用戶/新團隊通知
+
+    /// 發送新用戶加入通知
+    func sendNewUserNotification(userName: String) {
+        let content = UNMutableNotificationContent()
+        content.title = "🎉 新球友加入"
+        content.body = "\(userName) 剛剛加入平台，快去看看吧！"
+        content.sound = .default
+        content.badge = NSNumber(value: UIApplication.shared.applicationIconBadgeNumber + 1)
+        content.userInfo = ["type": "new_user"]
+
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
+        let request = UNNotificationRequest(
+            identifier: "new_user_\(UUID().uuidString)",
+            content: content,
+            trigger: trigger
+        )
+
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error {
+                print("⚠️ [Notification] 新用戶通知失敗：\(error)")
+            } else {
+                print("🔔 [Notification] 已發送新用戶通知：\(userName)")
+            }
+        }
+    }
+
+    /// 發送新團隊建立通知
+    func sendNewMatchNotification(matchID: String, gymName: String, hostName: String, startTime: Date) {
+        let content = UNMutableNotificationContent()
+        content.title = "⚡ 新揪團發布"
+        content.body = "\(hostName) 在 \(gymName) 發起新揪團！"
+        content.sound = .default
+        content.badge = NSNumber(value: UIApplication.shared.applicationIconBadgeNumber + 1)
+        content.userInfo = ["type": "new_match", "matchID": matchID]
+
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
+        let request = UNNotificationRequest(
+            identifier: "new_match_\(matchID)",
+            content: content,
+            trigger: trigger
+        )
+
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error {
+                print("⚠️ [Notification] 新揪團通知失敗：\(error)")
+            } else {
+                print("🔔 [Notification] 已發送新揪團通知：\(gymName)")
+            }
+        }
+    }
 }
 
 // MARK: - UNUserNotificationCenterDelegate

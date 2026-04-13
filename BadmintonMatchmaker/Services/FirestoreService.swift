@@ -71,6 +71,39 @@ class FirestoreService {
         ])
     }
 
+    /// 監聽新用戶加入（用於通知）
+    func listenToNewUsers(
+        onNewUser: @escaping (AppUser) -> Void
+    ) -> ListenerRegistration {
+        let thirtySecondsAgo = Date(timeIntervalSinceNow: -30)
+        return usersRef
+            .whereField("createdAt", isGreaterThan: Timestamp(date: thirtySecondsAgo))
+            .order(by: "createdAt", descending: true)
+            .addSnapshotListener { snapshot, error in
+                if let error {
+                    print("❌ [Firestore] 監聽新用戶失敗：\(error.localizedDescription)")
+                    return
+                }
+                guard let docs = snapshot?.documentChanges else { return }
+
+                for change in docs where change.type == .added {
+                    let data = change.document.data()
+                    let uid = change.document.documentID
+                    let user = AppUser(
+                        id: uid,
+                        displayName: data["displayName"] as? String ?? "球友",
+                        avatarURL: (data["avatarURL"] as? String)?.isEmpty == true ? nil : data["avatarURL"] as? String,
+                        skillLevel: SkillLevel(rawValue: data["skillLevel"] as? String ?? "") ?? .beginner1,
+                        creditRating: data["creditRating"] as? Double ?? 5.0,
+                        joinedCount: data["joinedCount"] as? Int ?? 0,
+                        createdAt: (data["createdAt"] as? Timestamp)?.dateValue() ?? Date()
+                    )
+                    print("✅ [Firestore] 偵測到新用戶：\(user.displayName)")
+                    onNewUser(user)
+                }
+            }
+    }
+
     // ──────────────────────────────────────────────
     // MARK: - Match CRUD
     // ──────────────────────────────────────────────
@@ -137,6 +170,31 @@ class FirestoreService {
             .limit(to: 50)
             .getDocuments()
         return snapshot.documents.compactMap { dictToMatch($0.data(), id: $0.documentID) }
+    }
+
+    /// 監聽新揪團發布（用於通知）
+    func listenToNewMatches(
+        onNewMatch: @escaping (Match) -> Void
+    ) -> ListenerRegistration {
+        return matchesRef
+            .whereField("status", in: ["開放中", "已額滿"])
+            .order(by: "startTime", descending: false)
+            .addSnapshotListener { snapshot, error in
+                if let error {
+                    print("❌ [Firestore] 監聽新揪團失敗：\(error.localizedDescription)")
+                    return
+                }
+                guard let docs = snapshot?.documentChanges else { return }
+
+                for change in docs where change.type == .added {
+                    let data = change.document.data()
+                    let matchID = change.document.documentID
+                    if let match = self.dictToMatch(data, id: matchID) {
+                        print("✅ [Firestore] 偵測到新揪團：\(match.gym.name) - \(match.hostName)")
+                        onNewMatch(match)
+                    }
+                }
+            }
     }
 
     // MARK: Match ↔ Dictionary 轉換

@@ -51,6 +51,10 @@ struct BadmintonMatchmakerApp: App {
     @State private var matchVM: MatchViewModel
     @State private var chatVM: ChatViewModel
 
+    // 保存監聽器以便清理
+    @State private var newUserListener: ListenerRegistration?
+    @State private var newMatchListener: ListenerRegistration?
+
     init() {
         // ★ 第一步：初始化 Firebase
         FirebaseApp.configure()
@@ -87,6 +91,21 @@ struct BadmintonMatchmakerApp: App {
                     _ = await NotificationService.shared.requestPermission()
                     // 同步 FCM Token
                     NotificationService.shared.syncFCMTokenIfNeeded()
+
+                    // 啟動監聽新用戶
+                    newUserListener = FirestoreService.shared.listenToNewUsers { user in
+                        NotificationService.shared.sendNewUserNotification(userName: user.displayName)
+                    }
+
+                    // 啟動監聽新揪團
+                    newMatchListener = FirestoreService.shared.listenToNewMatches { match in
+                        NotificationService.shared.sendNewMatchNotification(
+                            matchID: match.id,
+                            gymName: match.gym.name,
+                            hostName: match.hostName,
+                            startTime: match.startTime
+                        )
+                    }
                 }
         }
     }
